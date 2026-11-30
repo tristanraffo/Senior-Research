@@ -16,13 +16,16 @@ def classify_structural(text):
 
 def test():
     dictionary = {}
-    df = pd.read_excel(input("Name of your input Excel file (with extension)? ")).dropna()
-    shuffled = df.sample(frac=1, random_state=12).reset_index(drop=True)
+    df = pd.read_excel(input("Name of your input Excel file (with extension)? "))
+    shuffled = df.sample(frac=1, random_state=66).reset_index(drop=True)
     n_train = round(len(shuffled) * 0.8)
     articles_80 = shuffled.iloc[:n_train].copy()
     articles_20 = shuffled.iloc[n_train:].copy()
     text_data = articles_80['lead_text'].dropna().tolist()
     relevance = articles_80['relevance'].dropna().tolist()
+    print("Total:", len(df))
+    print("Training:", len(articles_80))
+    print("Training text:", len(text_data))
     run = input("Train or test? ")
     if(run.lower().strip() == 'train'):
         i = 0
