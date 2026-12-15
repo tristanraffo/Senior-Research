@@ -33,13 +33,13 @@ def test():
         for text in text_data:
             result = classify_structural(text)
             dictionary[text] = result
-            dictionary[text]['relevant'] = all(prob > 0.5 for prob in dictionary[text]['scores'])
+            dictionary[text]['relevant'] = all(prob > 0.75 for prob in dictionary[text]['scores'])
             dictionary[text]['relevance'] = relevance[i]
             if(dictionary[text]['relevance'].lower().strip() == 'relevant'):
                 dictionary[text]['accurate'] = (dictionary[text]['relevant'] == True)
             else:
                 dictionary[text]['accurate'] = (dictionary[text]['relevant'] == False)
-            dictionary[text]['relevant'] = all(prob > 0.5 for prob in dictionary[text]['scores'])
+            dictionary[text]['relevant'] = all(prob > 0.75 for prob in dictionary[text]['scores'])
             if(dictionary[text]['accurate'] == True):
                 a += 1
             i += 1
